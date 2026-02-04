@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Admin | Hospital Management System</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e3f2fd, #bbdefb);
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background-color: #1565c0;
+            color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .container {
+            width: 450px;
+            margin: 80px auto;
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+        }
+        h2 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 25px;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            color: #444;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #b71c1c;
+        }
+        .flash-message {
+            margin-top: 15px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .flash-success {
+            background-color: #2e7d32;
+            color: #fff;
+        }
+        .flash-error {
+            background-color: #c62828;
+            color: #fff;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h2>Delete Admin</h2>
+
+        <form method="POST">
+            <label for="admin_id">Select Admin to Delete:</label>
+            <select name="admin_id" id="admin_id" required>
+                <option value="">-- Select Admin --</option>
+                {% for admin in admins %}
+                    <option value="{{ admin.admin_id }}">{{ admin.name }} (ID: {{ admin.admin_id }})</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">🗑 Delete Admin</button>
+        </form>
+
+        {% if message %}
+        <div class="flash-message {{ 'flash-success' if success else 'flash-error' }}">
+            {{ message }}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="footer">
+        © 2025 Hospital Management System | All Rights Reserved
+    </div>
+</body>
+</html>

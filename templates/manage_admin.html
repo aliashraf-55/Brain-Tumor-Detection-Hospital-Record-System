@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Admin</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      margin: 0;
+      padding: 40px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00695c;
+      margin-bottom: 30px;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    a {
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 8px;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    /* Button Colors - Medical Theme */
+    .btn-primary {
+      background: #00796b;
+    }
+    .btn-primary:hover {
+      background: #004d40;
+    }
+
+    .btn-warning {
+      background: #fbc02d;
+      color: #333;
+    }
+    .btn-warning:hover {
+      background: #f9a825;
+    }
+
+    .btn-danger {
+      background: #e53935;
+    }
+    .btn-danger:hover {
+      background: #b71c1c;
+    }
+
+    .btn-info {
+      background: #0288d1;
+    }
+    .btn-info:hover {
+      background: #01579b;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Manage Admin</h2>
+
+  <div class="btn-container">
+    <a href="{{ url_for('admin.register_admin') }}" class="btn-primary">Register Admin</a>
+    <a href="{{ url_for('admin.update_admin') }}" class="btn-warning">Update Admin</a>
+    <a href="{{ url_for('admin.delete_admin') }}" class="btn-danger">Delete Admin</a>
+    <a href="{{ url_for('admin.show_admin') }}" class="btn-info">Show Admin</a>
+  </div>
+
+</body>
+</html>

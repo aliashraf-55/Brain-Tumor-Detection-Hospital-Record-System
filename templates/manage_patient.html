@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient List</title>
+  <style>
+    :root {
+      --bg1: #e0f7fa; /* sky blue background */
+      --card: #ffffff;
+      --accent: #0288d1;
+      --accent-2: #00695c;
+      --muted: #455a64;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(2, 6, 23, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg1);
+      padding: 30px;
+      color: #0f172a;
+      font-weight: 600;  /* bold text */
+      font-size: 15px;   /* slightly bigger */
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--accent-2);
+      font-size: 28px;
+      margin-bottom: 24px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    thead th {
+      background: var(--accent-2);
+      color: #fff;
+      font-size: 16px;
+      padding: 16px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    tbody td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #eceff1;
+      font-weight: 600;
+      color: #37474f;
+    }
+
+    tbody tr:hover {
+      background: #f1f8f6;
+    }
+
+    .action-btn {
+      padding: 8px 16px;
+      margin: 0 4px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    .edit-btn {
+      background: var(--accent);
+      color: #fff;
+    }
+    .edit-btn:hover {
+      background: #01579b;
+      transform: scale(1.05);
+    }
+
+    .delete-btn {
+      background: #e53935;
+      color: #fff;
+    }
+    .delete-btn:hover {
+      background: #b71c1c;
+      transform: scale(1.05);
+    }
+
+    .message {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 14px;
+    }
+
+    .success {
+      color: #2e7d32;
+      background: #e8f5e9;
+    }
+
+    .error {
+      color: #c62828;
+      background: #ffebee;
+    }
+     .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 10px 16px;
+    background: #0f4c81;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+        .back-btn:hover {
+    background: #0c3e6a;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(15, 76, 129, 0.28);
+  }
+  </style>
+</head>
+<body>
+  <h2>Patient List</h2>
+
+  <!-- ✅ Show flash message -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="message {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Doctor ID</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for patient in patients %}
+      <tr>
+        <td>{{ patient[0] }}</td>
+        <td>{{ patient[1] }}</td>
+        <td>{{ patient[2] }}</td>
+        <td>{{ patient[3] }}</td>
+        <td>
+          <a href="{{ url_for('patient_bp.update_patient', patient_id=patient[0]) }}" class="action-btn edit-btn">Edit</a>
+          <form method="POST" action="{{ url_for('patient_bp.delete_patient', patient_id=patient[0]) }}" style="display:inline;">
+            <button type="submit" class="action-btn delete-btn">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+      <a href="{{ url_for('admin.admin_dashboard') }}" class="back-btn"> Back to Dashboard</a>
+
+</body>
+</html>

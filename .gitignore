@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+*.so
+.coverage
+
+# Virtual Environment
+ocrenv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database
+*.sql
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

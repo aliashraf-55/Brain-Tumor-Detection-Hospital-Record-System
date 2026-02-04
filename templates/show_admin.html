@@ -1,0 +1,170 @@
+<style>
+  /* Page */
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #e9f5ff, #f6fff2);
+    margin: 0;
+    padding: 0;
+    color: #2c3e50;
+  }
+
+  /* Card container */
+  .container {
+    width: 92%;
+    max-width: 1000px;
+    margin: 56px auto;
+    background: #ffffff;
+    padding: 28px 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    overflow-x: auto; /* responsive table on small screens */
+    animation: fadeIn 0.6s ease;
+  }
+
+  /* Title */
+  h2 {
+    text-align: center;
+    color: #0f4c81;
+    margin: 0 0 22px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden; /* clip rounded corners */
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: linear-gradient(135deg, #0f4c81, #1d6fa3);
+    color: #ffffff;
+    text-align: left;
+    padding: 14px 16px;
+    font-weight: 600;
+    border-bottom: 0;
+  }
+
+  tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef2f6;
+    vertical-align: middle;
+    background: #ffffff;
+  }
+
+  /* Zebra striping */
+  tbody tr:nth-child(even) td {
+    background: #f9fbfd;
+  }
+
+  /* Row hover */
+  tbody tr {
+    transition: background 0.25s ease, transform 0.1s ease;
+  }
+  tbody tr:hover td {
+    background: #f1f7ff;
+  }
+
+  /* Subtle emphasis for columns */
+  tbody td:nth-child(1) { /* Admin ID */
+    font-variant-numeric: tabular-nums;
+    color: #0f4c81;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody td:nth-child(2) { /* Name */
+    font-weight: 600;
+  }
+  tbody td:nth-child(3) { /* Role */
+    font-weight: 600;
+    color: #2d7a46;
+  }
+  tbody td:nth-child(4) { /* Email */
+    color: #546e7a;
+  }
+
+  /* Back button */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 10px 16px;
+    background: #0f4c81;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .back-btn::before {
+    content: "←";
+    font-weight: 700;
+  }
+  .back-btn:hover {
+    background: #0c3e6a;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(15, 76, 129, 0.28);
+  }
+
+  /* Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Small screens */
+  @media (max-width: 600px) {
+    .container {
+      padding: 20px 16px;
+      border-radius: 14px;
+    }
+    thead th, tbody td {
+      padding: 12px;
+    }
+    h2 { font-size: 20px; }
+    .back-btn { width: 100%; justify-content: center; }
+  }
+</style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h2>Admin List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Admin ID</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for admin in admins %}
+        <tr>
+          <td>{{ admin[0] }}</td>
+          <td>{{ admin[1] }}</td>
+          <td>{{ admin[2] }}</td>
+          <td>{{ admin[3] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <a href="{{ url_for('admin.admin_dashboard') }}" class="back-btn"> Back to Dashboard</a>
+  </div>
+
+</body>
+</html>

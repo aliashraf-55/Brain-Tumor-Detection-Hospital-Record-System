@@ -1,0 +1,114 @@
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 420px;
+    margin: 70px auto;
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  h2 {
+    text-align: center;
+    color: #00796b;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #37474f;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #b2dfdb;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  input:focus, select:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 8px rgba(0, 121, 107, 0.3);
+    outline: none;
+  }
+
+  button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background: #00796b;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+  }
+
+  button:hover {
+    background: #004d40;
+    transform: translateY(-2px);
+  }
+
+  .back-link {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    text-decoration: none;
+    color: #00796b;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+    color: #004d40;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Register Admin</h2>
+    <form method="POST">
+      <label for="name">Name</label>
+      <input type="text" name="name" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" required>
+
+      <label for="role">Role</label>
+      <select name="role" id="role" required>
+        <option value="HeadAdmin">Head Admin</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required>
+
+      <button type="submit">Register</button>
+    </form>
+    <a href="/admin" class="back-link">Back to Admin Home</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Doctors</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #d9f0ff, #f1fff8);
+            padding: 20px;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00695c;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #00796b;
+            color: white;
+            font-size: 16px;
+        }
+
+        tr:hover {
+            background-color: #f1f8f6;
+        }
+
+        .action-btn {
+            padding: 8px 14px;
+            margin: 0 3px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn {
+            background-color: #0288d1;
+            color: white;
+        }
+        .edit-btn:hover {
+            background-color: #01579b;
+            transform: scale(1.05);
+        }
+
+        .delete-btn {
+            background-color: #e53935;
+            color: white;
+        }
+        .delete-btn:hover {
+            background-color: #b71c1c;
+            transform: scale(1.05);
+        }
+
+        .message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .success {
+            color: #2e7d32;
+            background: #e8f5e9;
+        }
+
+        .error {
+            color: #c62828;
+            background: #ffebee;
+        }
+        .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 10px 16px;
+    background: #0f4c81;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+        .back-btn:hover {
+    background: #0c3e6a;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(15, 76, 129, 0.28);
+  }
+    </style>
+</head>
+<body>
+
+    <h1>Doctor Management</h1>
+
+    <!-- ✅ Show flash message -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="message {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Degree</th>
+                <th>Specialization</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+                <tr>
+                    <td>{{ doctor[0] }}</td>
+                    <td>{{ doctor[1] }}</td>
+                    <td>{{ doctor[2] }}</td>
+                    <td>{{ doctor[3] }}</td>
+                    <td>{{ doctor[4] }}</td>
+                    <td>
+                        <form action="{{ url_for('doctor_bp.update_doctor', doctor_id=doctor[0]) }}" method="get" style="display:inline;">
+                            <button type="submit" class="action-btn edit-btn">Edit</button>
+                        </form>
+                        <form action="{{ url_for('doctor_bp.delete_doctor_by_id', doctor_id=doctor[0]) }}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this doctor?');">
+                            <button type="submit" class="action-btn delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('admin.admin_dashboard') }}" class="back-btn"> Back to Dashboard</a>
+
+</body>
+</html>

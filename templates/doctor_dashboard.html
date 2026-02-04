@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card p-4 shadow">
+            <h2 class="mb-4">Doctor Dashboard</h2>
+
+            <!-- Doctor Information -->
+            <h5>Doctor Info:</h5>
+            <ul>
+                <li><strong>Name:</strong> {{ data.doctor.name }}</li>
+                <li><strong>Email:</strong> {{ data.doctor.email }}</li>
+                <li><strong>Doctor ID:</strong> {{ data.doctor.doctor_id }}</li>
+                <li><strong>Specialization:</strong> {{ data.doctor.specialization }}</li>
+                <li><strong>Degree:</strong> {{ data.doctor.degree }}</li>
+            </ul>
+
+            <!-- Assigned Patients -->
+            {% if data.patients %}
+                <h5 class="mt-4">Assigned Patients:</h5>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient in data.patients %}
+                        <tr>
+                            <td>{{ patient.patient_id }}</td>
+                            <td>{{ patient.name }}</td>
+                            <td>{{ patient.age }}</td>
+                            <td>{{ patient.gender }}</td>
+                            <td>{{ patient.email }}</td>
+                            <td>
+                             <a href="{{ url_for('login.doctor_patient_view.view_patient_details', patient_id=patient.patient_id) }}" class="btn btn-sm btn-primary">
+     View & Prescribe
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-muted">No patients assigned to this doctor.</p>
+            {% endif %}
+
+            <a href="/" class="btn btn-secondary mt-3">Logout</a>
+        </div>
+    </div>
+</body>
+</html>

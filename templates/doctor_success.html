@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Success</title>
+  <style>
+    /* Page background & layout */
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1200px 600px at 20% 10%, #e8fff1 0%, #e6ffe6 35%, #dff7ff 100%);
+      padding: 24px;
+    }
+
+    /* Success card */
+    .success-box {
+      position: relative;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 28px 38px;
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      max-width: 560px;
+      width: 100%;
+      text-align: left;
+      animation: floatIn 500ms ease-out;
+    }
+
+    /* Decorative success tick badge */
+    .success-box::before {
+      content: "✓";
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 10px 22px rgba(39, 174, 96, 0.35);
+    }
+
+    /* Title */
+    h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #1f8f51, #0d7a9a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.3px;
+    }
+
+    /* Field rows */
+    p {
+      margin: 10px 0;
+      font-size: 16px;
+      color: #2c3e50;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      border-left: 4px solid #c9f7d8;
+      padding-left: 10px;
+    }
+    p strong {
+      min-width: 140px;
+      color: #0f5132;
+    }
+
+    /* Back button */
+    a {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, #4c8df6, #1e6ad8);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 10px 22px rgba(30, 106, 216, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    a:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 28px rgba(30, 106, 216, 0.32);
+    }
+    a:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(30, 106, 216, 0.22);
+    }
+
+    /* Subtle entrance animation */
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="success-box">
+    <h2>Doctor Updated Successfully ✅</h2>
+    <p><strong>ID:</strong> {{ doctor[0] }}</p>
+    <p><strong>Name:</strong> {{ doctor[1] }}</p>
+    <p><strong>Email:</strong> {{ doctor[2] }}</p>
+    <p><strong>Degree:</strong> {{ doctor[3] }}</p>
+    <p><strong>Specialization:</strong> {{ doctor[4] }}</p>
+    <a href="{{ url_for('doctor_bp.manage_doctor') }}">Back to Doctor List</a>
+  </div>
+</body>
+</html>

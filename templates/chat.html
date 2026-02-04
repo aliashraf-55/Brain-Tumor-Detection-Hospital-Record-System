@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Health Assistant Chatbot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f0f4f8;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .chat-container {
+      max-width: 600px;
+      margin: 40px auto;
+    }
+
+    .card {
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-header {
+      background-color: #007bff;
+      color: white;
+      border-radius: 16px 16px 0 0;
+      font-weight: bold;
+      font-size: 1.25rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    #chatBox {
+      height: 400px;
+      overflow-y: auto;
+      padding: 1rem;
+      background: #ffffff;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .user-msg {
+      background: #d1e7ff;
+      color: #084298;
+      padding: 10px 15px;
+      border-radius: 15px 15px 0 15px;
+      text-align: right;
+      margin-left: auto;
+      max-width: 75%;
+    }
+
+    .bot-msg {
+      background: #e8f5e9;
+      color: #256029;
+      padding: 10px 15px;
+      border-radius: 15px 15px 15px 0;
+      margin-right: auto;
+      max-width: 75%;
+    }
+
+    .timestamp {
+      font-size: 0.75rem;
+      color: #999;
+      text-align: right;
+    }
+
+    .input-group {
+      padding: 0.75rem;
+      border-top: 1px solid #ddd;
+    }
+
+    input:focus {
+      box-shadow: none !important;
+      border-color: #007bff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container chat-container">
+    <div class="card">
+      <div class="card-header">🩺 Health Assistant Chatbot</div>
+      <div id="chatBox"></div>
+      <form id="chatForm">
+        <div class="input-group"> <input type="text" id="messageInput" class="form-control"
+            placeholder="Describe your symptoms..." required /> <button class="btn btn-primary"
+            type="submit">Send</button> </div>
+      </form>
+    </div>
+  </div>
+  <script> const chatBox = document.getElementById('chatBox'); const chatForm = document.getElementById('chatForm'); const messageInput = document.getElementById('messageInput'); function getTimestamp() { const now = new Date(); return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); } chatForm.addEventListener('submit', async function (e) { e.preventDefault(); const userMessage = messageInput.value.trim(); if (!userMessage) return; appendMessage(userMessage, 'user-msg'); messageInput.value = ''; try { const res = await fetch('/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: userMessage }) }); const data = await res.json(); let reply = `You should consult a <strong>${data.specialization}</strong>.<br>`; if (data.doctors.length > 0) { reply += "<br><strong>Available Doctors:</strong><ul>"; data.doctors.forEach(doc => { reply += `<li>${doc.name} (${doc.degree}) - ID: ${doc.doctor_id}</li>`; }); reply += "</ul>"; } else { reply += "No doctors found for this specialization."; } appendMessage(reply, 'bot-msg'); } catch (error) { appendMessage("Oops! Something went wrong.", 'bot-msg'); } }); function appendMessage(text, className) { const wrapper = document.createElement('div'); wrapper.className = 'message'; const bubble = document.createElement('div'); bubble.className = className; bubble.innerHTML = text; const time = document.createElement('div'); time.className = 'timestamp'; time.textContent = getTimestamp(); wrapper.appendChild(bubble); wrapper.appendChild(time); chatBox.appendChild(wrapper); chatBox.scrollTop = chatBox.scrollHeight; } </script>
+</body>
+
+</html>

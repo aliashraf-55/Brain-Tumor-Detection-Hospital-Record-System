@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Patient</title>
+  <style>
+    :root{
+      --bg1: #e0f7fa; /* sky blue background */
+      --card: #ffffff;
+      --accent: #0ea5a4;
+      --accent-2: #0288d1;
+      --muted: #37474f;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.06);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:"Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing:antialiased;}
+
+    body{
+      background: var(--bg1);
+      padding: 36px;
+      color: #0f172a;
+      font-weight: 600;  /* bold text */
+      font-size: 16px;   /* slightly bigger */
+    }
+
+    h2 {
+      text-align: center;
+      color: #064e3b;
+      margin: 0 0 18px;
+      font-size: 28px;  /* larger title */
+      letter-spacing: .4px;
+      font-weight: 700;
+    }
+
+    form{
+      max-width: 720px;
+      margin: 8px auto 0 auto;
+      background: var(--card);
+      padding: 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(3, 102, 214, 0.03);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+      align-items: start;
+    }
+
+    /* Name spans full width */
+    label[for="name"],
+    input[name="name"] { grid-column: 1 / -1; }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:var(--muted);
+      font-weight:700;
+      font-size:15px;
+    }
+
+    input{
+      width:100%;
+      padding:14px 16px;
+      border-radius:10px;
+      border:1px solid #e6eef3;
+      background:#fbfeff;
+      font-size:15px;
+      font-weight:600;
+      color:#0b1220;
+      transition: box-shadow .16s ease, transform .06s ease;
+    }
+
+    input:focus{
+      outline:none;
+      box-shadow: 0 8px 20px rgba(2,136,209,0.08);
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+      background: #ffffff;
+    }
+
+    input[disabled]{
+      background:#f3f6f7;
+      color:#6b7280;
+      cursor:not-allowed;
+      border-style: dashed;
+      font-weight:600;
+    }
+
+    /* Full width for helper and button row */
+    .helper, .btn-row { grid-column: 1 / -1; }
+
+    .helper {
+      color:var(--muted);
+      font-size:14px;
+      margin-top:6px;
+      font-weight:600;
+    }
+
+    .btn-row { 
+      display:flex; 
+      gap:12px; 
+      justify-content:flex-end; 
+      margin-top:10px; 
+    }
+
+    button{
+      padding:14px 20px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      color:#fff;
+      background: linear-gradient(90deg,var(--accent), var(--accent-2));
+      box-shadow: 0 10px 20px rgba(2,136,209,0.12);
+      transition: transform .12s ease, box-shadow .14s ease;
+      font-size:16px;
+    }
+
+    button:hover{ transform: translateY(-3px); box-shadow: 0 14px 28px rgba(2,136,209,0.16); }
+    button:active{ transform:none; box-shadow: 0 8px 18px rgba(2,136,209,0.12); }
+
+    /* Responsive */
+    @media (max-width:760px){
+      form{ grid-template-columns: 1fr; padding:18px; }
+      .btn-row{ justify-content:center; flex-direction:column-reverse; }
+      button{ width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Update Patient Information</h2>
+  <form method="POST">
+
+    <!-- Name (read-only) -->
+    <label for="name">Name:</label>
+    <input type="text" name="name" value="{{ patient[0] }}" disabled>
+
+    <!-- Email -->
+    <label for="email">Email:</label>
+    <input type="email" name="email" value="{{ patient[1] }}" required>
+
+    <!-- Doctor ID -->
+    <label for="doctor_id">Doctor ID:</label>
+    <input type="number" name="doctor_id" value="{{ patient[2] }}" required>
+
+    <div class="helper">Name is read-only. Edit email or doctor assignment, then click Update.</div>
+
+    <div class="btn-row">
+      <button type="submit">Update</button>
+    </div>
+  </form>
+</body>
+</html>

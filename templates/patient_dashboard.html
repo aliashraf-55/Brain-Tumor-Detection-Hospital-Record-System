@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding-top: 20px;
+    }
+
+    .dashboard-card {
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+    }
+
+    #prescription {
+      display: none;
+      background-color: white;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .prescription-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-decoration: underline;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .info-group {
+      margin-bottom: 10px;
+    }
+
+    .info-label {
+      font-weight: bold;
+      display: inline-block;
+      width: 150px;
+    }
+
+    table.prescription-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.prescription-table th,
+    table.prescription-table td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: left;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="container mt-3">
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+
+  <div class="container">
+    <h1 class="text-center mb-4">Patient Dashboard</h1>
+
+    <!-- Download PDF -->
+    <div class="text-center mb-4">
+      <button class="btn btn-success" onclick="generatePDF()">Download Prescription PDF</button>
+    </div>
+
+    <!-- Patient Info -->
+    <div class="card dashboard-card">
+      <div class="card-header">Patient Information</div>
+      <div class="card-body row">
+        <div class="col-md-6">
+          <p><strong>Patient ID:</strong> {{ data.patient.patient_id }}</p>
+          <p><strong>Name:</strong> {{ data.patient.name }}</p>
+          <p><strong>Age:</strong> {{ data.patient.age }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Gender:</strong> {{ data.patient.gender }}</p>
+          <p><strong>Email:</strong> {{ data.patient.email }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Doctor Info -->
+    <div class="card dashboard-card">
+      <div class="card-header">Assigned Doctor</div>
+      <div class="card-body">
+        {% if data.doctor %}
+        <p><strong>Name:</strong> {{ data.doctor.name }}</p>
+        <p><strong>Email:</strong> {{ data.doctor.email }}</p>
+        <p><strong>Degree:</strong> {{ data.doctor.degree }}</p>
+        <p><strong>Specialization:</strong> {{ data.doctor.specialization }}</p>
+        {% else %}
+        <p>No doctor assigned.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Medical Tests -->
+    <div class="card dashboard-card">
+      <div class="card-header">Medical Tests</div>
+      <div class="card-body">
+        {% if data.tests %}
+        <ul class="list-group">
+          {% for test in data.tests %}
+          <li class="list-group-item">{{ test }}</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>No tests recorded</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Prescribed Medicines -->
+    <div class="card dashboard-card">
+      <div class="card-header">Prescribed Medicines</div>
+      <div class="card-body">
+        {% if data.medicines %}
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Medicine</th>
+              <th>Dosage</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for med in data.medicines %}
+            <tr>
+              <td>{{ med.medicine_name }}</td>
+              <td>{{ med.dosage }}</td>
+              <td>{{ med.duration }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p>No medicines prescribed</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- OCR Upload -->
+    <div class="card dashboard-card">
+      <div class="card-header">Upload Previous Medical Report</div>
+      <div class="card-body">
+        <a href="{{ url_for('login.ocr_model') }}" class="btn btn-primary">Upload & Extract</a>
+      </div>
+    </div>
+
+
+    <!-- MRI Reports -->
+    <div class="card dashboard-card">
+      <div class="card-header">View MRI Reports</div>
+      <div class="card-body">
+        <a href="{{ url_for('patient_mri_reports.view_mri_reports', patient_id=session['patient_id']) }}"
+          class="btn btn-info">
+          View MRI Reports
+        </a>
+      </div>
+    </div>
+
+
+
+
+
+
+
+    <!-- Doctor Request Section -->
+    <div class="card dashboard-card">
+      {% if data.doctor %}
+      <div class="card-header">Change Doctor</div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('login.doctor_request.request_doctor') }}">
+          <input type="hidden" name="type" value="change">
+          <p>You are currently assigned to Dr. {{ data.doctor.name }}.</p>
+          <a href="{{ url_for('login.doctor_assignment_bp.change_doctor_page', patient_id=data.patient.patient_id) }}"
+            class="btn btn-warning">
+            Change Doctor
+          </a>
+        </form>
+      </div>
+      {% else %}
+      <div class="card-header">Request a Doctor</div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('login.doctor_request.request_doctor') }}">
+          <input type="hidden" name="type" value="assign">
+          <p>No doctor is currently assigned to you.</p>
+          <a href="{{ url_for('login.doctor_assignment_bp.assign_doctor_page', patient_id=data.patient.patient_id) }}"
+            class="btn btn-primary">
+            Book Doctor
+          </a>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+
+
+    <!-- Chatbot Button -->
+    <div class="text-center my-4">
+      <a href="{{ url_for('login.chatbot_page') }}" class="btn btn-info">🩺 Open Chatbot</a>
+    </div>
+  </div>
+
+  <div class="text-center my-4">
+    <a href="/" class="btn btn-secondary mt-3">Logout</a>
+  </div>
+  </div>
+
+  <!-- Hidden PDF Content -->
+  <div id="prescription">
+    <div class="prescription-title">Patient Prescription</div>
+
+    <div class="section-title">Patient Information</div>
+    <div class="info-group"><span class="info-label">Patient ID:</span> {{ data.patient.patient_id }}</div>
+    <div class="info-group"><span class="info-label">Name:</span> {{ data.patient.name }}</div>
+    <div class="info-group"><span class="info-label">Age:</span> {{ data.patient.age }}</div>
+    <div class="info-group"><span class="info-label">Gender:</span> {{ data.patient.gender }}</div>
+    <div class="info-group"><span class="info-label">Email:</span> {{ data.patient.email }}</div>
+
+    <div class="section-title">Doctor Information</div>
+    {% if data.doctor %}
+    <div class="info-group"><span class="info-label">Name:</span> {{ data.doctor.name }}</div>
+    <div class="info-group"><span class="info-label">Email:</span> {{ data.doctor.email }}</div>
+    <div class="info-group"><span class="info-label">Degree:</span> {{ data.doctor.degree }}</div>
+    <div class="info-group"><span class="info-label">Specialization:</span> {{ data.doctor.specialization }}</div>
+    {% else %}
+    <p>No doctor assigned</p>
+    {% endif %}
+
+    <div class="section-title">Medical Tests</div>
+    {% if data.tests %}
+    <ul>
+      {% for test in data.tests %}
+      <li>{{ test }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No tests recorded</p>
+    {% endif %}
+
+    <div class="section-title">Prescribed Medicines</div>
+    {% if data.medicines %}
+    <table class="prescription-table">
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Dosage</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for med in data.medicines %}
+        <tr>
+          <td>{{ med.medicine_name }}</td>
+          <td>{{ med.dosage }}</td>
+          <td>{{ med.duration }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No medicines prescribed</p>
+    {% endif %}
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    function generatePDF() {
+      const element = document.getElementById('prescription');
+      element.style.display = 'block';
+      html2pdf()
+        .set({
+          margin: 0.3,
+          filename: 'prescription.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        })
+        .from(element)
+        .save()
+        .then(() => {
+          element.style.display = 'none';
+        });
+    }
+  </script>
+</body>
+
+</html>

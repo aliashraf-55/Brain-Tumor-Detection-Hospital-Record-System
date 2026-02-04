@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | Brain Tumor Detection System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #83a4d4, #b6fbff);
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .registration-container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #007acc;
+      margin-bottom: 20px;
+    }
+
+    .role-selector {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .role-btn {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px 0;
+      border: none;
+      border-radius: 6px;
+      background-color: #e0e0e0;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-weight: bold;
+    }
+
+    .role-btn.active {
+      background-color: #007acc;
+      color: white;
+    }
+
+    .form-container {
+      display: none;
+    }
+
+    .form-container.active {
+      display: block;
+    }
+
+    form input,
+    form select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #00BFFF;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    form button:hover {
+      background-color: #1e5b84;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #007acc;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="registration-container">
+  <h2>Register Account</h2>
+
+  <div class="role-selector">
+    <button class="role-btn active" onclick="showForm('patient', event)">Patient</button>
+    <button class="role-btn" onclick="showForm('doctor', event)">Doctor</button>
+  </div>
+
+  <!-- ✅ Patient Form -->
+  <div id="patient-form" class="form-container active">
+    <form action="/register_patient" method="POST">
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="number" name="age" placeholder="Age" required>
+      <select name="gender" required>
+        <option value="">-- Select Gender --</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <button type="submit">Register as Patient</button>
+    </form>
+  </div>
+
+  <!-- ✅ Doctor Form -->
+  <div id="doctor-form" class="form-container">
+    <form action="/register_doctor" method="POST">
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+       <input type="degree" name="degree" placeholder="Degree" required>
+        <input type="specialization" name="specialization" placeholder="Specialization" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <button type="submit">Register as Doctor</button>
+    </form>
+  </div>
+
+  <div class="login-link">
+    Already have an account? <a href="#">Login here</a>
+  </div>
+</div>
+
+<script>
+  function showForm(role, event) {
+    document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.form-container').forEach(form => form.classList.remove('active'));
+    document.getElementById(role + '-form').classList.add('active');
+  }
+</script>
+
+</body>
+</html>

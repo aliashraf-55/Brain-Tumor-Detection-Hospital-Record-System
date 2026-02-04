@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>OCR Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e6f7ff, #f1f8ff);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .result-container {
+            max-width: 850px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            transition: 0.3s ease;
+        }
+
+        .result-container:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        h3 {
+            color: #004d66;
+            font-weight: 600;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        textarea {
+            width: 100%;
+            resize: vertical;
+            border-radius: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #007acc, #00bcd4);
+            border: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(90deg, #43a047, #66bb6a);
+            border: none;
+        }
+
+        .btn-outline-info {
+            border-radius: 8px;
+        }
+
+        .footer-link {
+            font-size: 0.9rem;
+            color: #006699;
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="result-container">
+        <h3 class="text-center mb-4">📄 Extracted Text</h3>
+        <form action="/save_ocr_result" method="POST">
+            <div class="mb-3">
+                <label for="ocrText" class="form-label">OCR Text:</label>
+                <textarea id="ocrText" name="ocr_text" rows="12" class="form-control" required>{{ text }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="patientId" class="form-label">Patient ID:</label>
+                <input type="text" id="patientId" name="patient_id" class="form-control" value="{{ patient_id }}" readonly>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                <a href="{{ url_for('login.patient_dashboard') }}" class="btn btn-secondary">🏥 Patient Dashboard</a>
+                <button type="submit" class="btn btn-primary">⬆ Upload to Database</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-outline-info">🔄 Upload Another Image</a>
+        </div>
+    </div>
+</body>
+
+</html>
