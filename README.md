@@ -264,8 +264,7 @@ This project is for educational purposes.
 ## 👥 Team
 
 - **Md Ali Ashraf** - Head Admin
-- **Shayokh Sarker** - Developer
-- **Zunayed Ahmed** - Developer
+
 
 ## 📞 Support
 
